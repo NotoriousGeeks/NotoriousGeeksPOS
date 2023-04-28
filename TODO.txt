@@ -1,0 +1,29 @@
+Basta ang possible na laman ng dashboard ang ganito: 
+
+    1. Inventory Overview: This should give the owner a snapshot of the inventory levels for all products currently in stock. It should show the quantity on hand, quantity sold, and the quantity to be produced to meet the daily goal for each item.
+        Back End
+            Back end done [Need front end] - Inventory levels for all products currently in stock
+            Back end done [Need front end] - Quantity on hand
+            Back end done [Need front end] - Quantity sales
+            Back end done [Need front end] - Quantity to be produced to meet the daily goal for each item
+    Sales Dashboard: This dashboard should give the owner a clear view of sales performance for the business. It should include charts and graphs that show sales trends over time, sales by item, and gross profit margin.
+        Front End
+            - Sales performance
+            - Charts and Graphs that show sales trends over time sales by item, and gross profit margin.
+    3. Product Management: This section should allow the owner to add or remove products, as well as edit existing product details such as the name, description, price, and daily production goal.
+        Back End
+            Back end done [Need front end] - Add, Remove, and edit existing product(name,description,price,daily production goal)
+    Purchase History: This section should allow the owner to track all purchases made for inventory items. It should show the date, quantity, and price of each purchase.
+        Back End
+            - Show date, quantity, and price of each purchase.
+
+    Alerts: This section should alert the owner when the inventory levels for a particular product fall below a certain threshold (Ex 15 below). This will help the owner restock in time, ensuring there are no stock-outs.
+        Back End
+            - Show alert if stock is low
+    Reports: This section should provide various reports such as sales report, purchase report, profit and loss report, inventory valuation report, etc.
+        Back End
+            - Show sales report, purchase report, profit and loss report, inventory valuation report, etc.
+
+    User Management: This section should allow the owner to manage user roles and permissions for the application.
+
+    //Log in system
