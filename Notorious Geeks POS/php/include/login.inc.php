@@ -16,6 +16,7 @@
             session_start();
             $_SESSION["userID"] = rand(1_000_000_000,9_999_999_999);
             $id = $_SESSION["userID"];
+            $_SESSION["user"] = $name;
             header("location: ../main/dashboard.php?id=$id&error=none");
         }elseif(!accountValidation($conn, $name, $password)){
             header("location: ../main/login.php?error=wronginput");

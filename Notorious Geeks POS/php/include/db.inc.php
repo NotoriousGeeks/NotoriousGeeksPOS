@@ -2,7 +2,7 @@
 
     $username = "localhost";
     $user = "root";
-    $password = "";//Put a password if you use MySQL Workbench
+    $password = "constVon=castill0";//Put a password if you use MySQL Workbench
     $dbName = "pos";
 
     $conn = mysqli_connect($username, $user, $password, $dbName);

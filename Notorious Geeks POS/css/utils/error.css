@@ -1,0 +1,18 @@
+.yellow{
+    padding: 10px 20px;
+    background-color: #f9fabd;
+    display:inline-block;
+    border: 1px solid grey;
+}
+.red{
+    padding: 10px 20px;
+    background-color: #F4D6D2;
+    display:inline-block;
+    border: 1px solid grey;
+}
+.green{
+    padding: 10px 20px;
+    background-color: #e0f4d2;
+    display:inline-block;
+    border: 1px solid grey;
+}

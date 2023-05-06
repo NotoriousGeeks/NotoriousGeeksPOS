@@ -1,6 +1,7 @@
 <?php 
   session_start();
   require_once "../utils/session.validator.php";
+  require_once "../include/functions.inc.php";
   ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -20,6 +21,7 @@
     <?php include_once "../utils/error.php";?>
     <div id="chart_div" class="chart"></div>
     <button onclick="window.location.href = 'logout.php'">Log Out</button>
+    <button onclick="window.location.href = 'product.management.php'">Manage Products</button>
       <?php 
       if(is_array($_GET)){
         echo json_encode($_GET);  

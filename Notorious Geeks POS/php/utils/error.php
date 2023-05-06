@@ -14,7 +14,7 @@ class Alert{
     function bodyOfAlert(){
         $color = $this->col;
         $message = $this->errMes;            
-        echo "<div class'$color'>$message</div>";
+        echo "<div class='$color'>$message</div>";
     }
 }
 function buildAlert($errMes,$color){
@@ -25,19 +25,45 @@ if(is_array($_GET)){
     foreach ($_GET as $key => $value) {
         $mess = "";
         if($key == "error" && $value != "none"){
-            if($value == "noinput"){
-                $mess = "Please enter all the fields";
-            }elseif($value == "nametolongorshort"){
-                $mess = "Name must be between 5 and 20 characters";
-            }elseif($value == "passwordtolongorshort"){
-                $mess = "Password must be between 5 and 20 characters";
-            }elseif($value == "wronginput"){
-                $mess = "Wrong username or password";
+            switch ($value) {
+                case 'noinput':
+                    $mess = "Please enter all the fields";
+                    break;
+                case 'nametolongorshort':
+                    $mess = "Name must be between 5 and 20 characters";
+                    break;
+                case 'passwordtolongorshort':
+                    $mess = "Password must be between 5 and 20 characters";
+                    break;
+                case 'wronginput':
+                    $mess = "Wrong username or password";
+                    break;
+                case 'idexist':
+                    $mess = "Product ID already exist.";
+                    break;
+                default:
+                    # code...
+                    break;
             }
             buildAlert($mess, "yellow");
         }elseif ($key == "session") {
-            if($value == "logout"){
-                $mess = "Log out successful!";
+            switch($value){
+                case 'logout':
+                    $mess = "Log out successful!";
+                    break;
+            }
+            buildAlert($mess, "green");
+        }elseif ($key == "success") {
+            switch($value){
+                case 'add':
+                    $mess = "Item added successful!";
+                    break;
+                case 'edit':
+                    $mess = "Item edited successful!";
+                    break;
+                case 'delete':
+                    $mess = "Item deleted successful!";
+                    break;
             }
             buildAlert($mess, "green");
         }
