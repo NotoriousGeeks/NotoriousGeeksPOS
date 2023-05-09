@@ -30,7 +30,7 @@
         $result = mysqli_query($conn, $sql);
         $ret = array();
         while($row = mysqli_fetch_assoc($result)){
-            $ret[] = array("id"=>$row["product_id"], "name"=>$row["product_name"], "price"=>$row["product_id"],"quantity"=>$row["product_quantity"],);
+            $ret[] = array("id"=>$row["product_id"], "name"=>$row["product_name"], "price"=>$row["product_price"],"quantity"=>$row["product_quantity"], "category"=>$row["product_category"]);
         }
         return $ret;
     }
@@ -110,5 +110,14 @@
             echo $ex;
             return false;
         }
+    }
+    function generateRandomString($length = 20) {
+        $characters = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $charactersLength = strlen($characters);
+        $randomString = '';
+        for ($i = 0; $i < $length; $i++) {
+            $randomString .= $characters[random_int(0, $charactersLength - 1)];
+        }
+        return $randomString;
     }
 ?>

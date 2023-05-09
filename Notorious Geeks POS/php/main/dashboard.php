@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/main/dashboard.css">
     <script src="../node_modules/jquery/dist/jquery.min.js"></script>
     <script src="../../js/logout.js"></script>
     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>

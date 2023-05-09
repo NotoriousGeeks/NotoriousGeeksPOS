@@ -41,9 +41,6 @@ if(is_array($_GET)){
                 case 'idexist':
                     $mess = "Product ID already exist.";
                     break;
-                default:
-                    # code...
-                    break;
             }
             buildAlert($mess, "yellow");
         }elseif ($key == "session") {

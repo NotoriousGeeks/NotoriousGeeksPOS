@@ -1,0 +1,28 @@
+h4{
+    margin: 2px;
+    padding: 2px;
+}
+.pos_top_menu, .pos_middle_menu, .pos_bottom_menu{
+    display: flex;
+}
+.pos_top_menu > :first-child{
+    margin-right: 5px;
+}
+.container_pos{
+    display: inline-flex;
+    flex-direction: column;
+}
+.wrapper{
+    padding: 10px;
+    background-color: cadetblue;
+}
+#pos_data_table > tr:first-child > td{
+    border-bottom: 1px solid grey;
+}
+#pos_data_table > tr > td:nth-child(1){
+    width: 100px;
+}
+#pos_data_table > tr > td:nth-child(2), #pos_data_table > tr > td:nth-child(3){
+    width: 70px;
+    padding: 10px;
+}

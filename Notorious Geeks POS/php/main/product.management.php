@@ -1,6 +1,10 @@
 <?php
-    session_start();
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    
     require "../utils/header.php";
+    echo "Welcome " . $_SESSION['user']. "!";
     require "../utils/error.php";
     require_once "../include/db.inc.php";
     require_once "../include/functions.inc.php";
@@ -100,7 +104,7 @@
             <select name="productID" id="productID">
                 <option value="" selected>Select Category</option>
                 <?php
-                    echo selectBuilder("price");
+                    echo selectBuilder("id");
                 ?>
             </select>
         </div>
@@ -116,8 +120,13 @@
         <div>
             <input type="submit" value="Delete Product" name="deleteProduct">
         </div>
+        
+          
     </form>
     <button onclick="window.location.href = 'logout.php'">Log Out</button>
+    <button onclick="window.location.href = 'pos.php'">Point-of-sale</button>
+    <button onclick="window.location.href = 'dashboard.php'">Dashboard</button>
+    <!-- <script src="../../js/product.management.js"></script> -->
 <?php
     require "../utils/footer.php";
 ?>

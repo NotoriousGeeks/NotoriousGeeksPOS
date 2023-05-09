@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="../../css/utils/error.css">
-    <script src="../../js/logout.js"></script>
+    <link rel="stylesheet" href="../../css/main/pos.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="../../js/server.js"></script>
+    
 </head>
 <body>
     
