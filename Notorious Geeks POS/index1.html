@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Navigation -->
+        <div class="SideNav">
+          <h2> KOPI COLD BREW PRODUCTS</h2>
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">Dashboard</a></li>
+                <li><a href="">Admin Profile</a></li>
+                <li><a href="">Log Out</a></li>
+            </ul>
+              <div class="icon">
+                <img src="kopi.png" class="kopi-icon">
+              </div>
+        </div>
+    </div>
+    
+    <div id="chart1"></div>
+    <div id="chart2"></div>
+    <div id="chart3"></div>
+    <script>
+        google.charts.load('current', {'packages':['corechart']});
+        google.charts.setOnLoadCallback(drawCharts);
+
+        function drawCharts() {
+          drawPieChart();
+          drawBarChart1();
+          drawBarChart2();
+        }
+
+        function drawPieChart() {
+          var data = google.visualization.arrayToDataTable([
+            ['Product Name', 'Items Sold'],
+            ['Product 1', 15],
+            ['Product 2', 21],
+            ['Product 3', 12],
+            ['Product 4', 18],
+            ['Product 5', 24]
+          ]);
+
+          var options = {
+            title: 'Products ordered'
+          };
+
+          var chart = new google.visualization.PieChart(document.getElementById('chart1'));
+
+          chart.draw(data, options);
+        }
+        function drawBarChart1() {
+          var data = google.visualization.arrayToDataTable([
+            ['Product Name', 'Stocks left'],
+            ['Product 1', 100],
+            ['Product 2', 84],
+            ['Product 3', 35],
+            ['Product 4', 72],
+            ['Product 5', 45]
+          ]);
+
+          var options = {
+            title: 'Inventory overview',
+            chartArea: { width: '50%' },
+            hAxis: {
+              title: 'Total stocks',
+              minValue: 0
+            }
+          };
+
+          var chart = new google.visualization.BarChart(document.getElementById('chart2'));
+
+          chart.draw(data, options);
+        }
+
+        function drawBarChart2() {
+          var data = google.visualization.arrayToDataTable([
+            ['Product Name', 'Items sold'],
+            ['Product 1', 24],
+            ['Product 2', 36],
+            ['Product 3', 12],
+            ['Product 4', 10],
+            ['Product 5', 16]
+          ]);
+
+          var options = {
+            title: 'Sales overview',
+            chartArea: { width: '50%' },
+            hAxis: {
+              title: 'Total Products Sold',
+              minValue: 0
+            },
+          };
+  
+          var chart = new google.visualization.BarChart(document.getElementById('chart3'));
+
+          chart.draw(data, options);
+        }
+      </script>
+</body>
+</html>
