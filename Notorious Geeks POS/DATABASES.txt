@@ -15,6 +15,7 @@ CREATE TABLE `products` (
 CREATE TABLE `sales` (
   `sales_id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `product_id` INT NOT NULL,
+  `reference_id` VARCHAR(20) NOT NULL,
   `admin_username` VARCHAR(20) NOT NULL,
   `product_name` VARCHAR(20) NOT NULL,
   `product_sales` DOUBLE NOT NULL,
@@ -22,6 +23,7 @@ CREATE TABLE `sales` (
   `product_tax` DOUBLE NOT NULL,
   `product_price` DOUBLE NOT NULL,
   `payment_method` VARCHAR(20) NOT NULL,
+  `purchase_date` DATETIME NOT NULL,
   FOREIGN KEY (product_id) REFERENCES products(product_id),
   FOREIGN KEY (admin_username) REFERENCES admin(admin_username)
 );
