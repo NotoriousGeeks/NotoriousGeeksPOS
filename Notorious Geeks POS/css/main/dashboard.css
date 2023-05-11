@@ -1,14 +1,200 @@
-*{
-    padding: 0%;
-    margin: 0;
-}
-.chart{
+:root{
+    --navbar-background-color: grey;
+    --navbar-font-color: white;
+    --navbar-max-height: 67px;
 
-    margin: 250px auto;
-    width: 1200px;
-    height: 469px;
+    --nav-sidebar-max-width: 200px; 
+    --nav-sidebar-background-color: rgb(196, 196, 196);
+    --nav-sidebar-color: black;
+    
+    --default-button-size: 150px;
+    --default-button-background-color: rgb(124, 124, 124);
+
+    --default-border-radius: 10px;
+    --default-spacing: 30px;
 }
-body {
-    background: linear-gradient(to bottom, #c4a484, #f5deb3);
-  }
-  
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.top-navbar{
+    display: flex;
+    border-bottom: 1px solid var(--navbar-background-color);
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    max-height: var(--navbar-max-height);
+}
+
+/* LEFT */
+.left-logo-name{
+    background-color: var(--navbar-background-color);
+    color: var(--navbar-font-color);
+    padding: 15px;
+    width: var(--nav-sidebar-max-width);
+    max-width: var(--nav-sidebar-width);
+}
+.left-logo{
+    margin-right: 10px;
+    width: var(--nav-sidebar-max-width);
+    max-width: var(--nav-sidebar-max-width);
+}
+
+
+/* RIGHT */
+
+.right-content{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+.right-search-input{
+    background-color: grey;
+    padding: 5px;
+    border: 1px solid black;
+    border-radius: 1px;
+    color: white;
+}
+.right-user-button-container{
+    margin-right: 10px;
+}
+
+/* SIDEBAR */
+.sidebar{
+    max-width: var(--nav-sidebar-max-width);
+    background-color: var(--nav-sidebar-background-color);
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: var(--navbar-max-height);
+}
+.nav-sidebar-button-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: var(--nav-sidebar-width);
+    max-width: var(--nav-sidebar-max-width);
+}
+.sidebar .nav-sidebar-button-container ul{
+    list-style: none;
+    margin: 25px;
+}
+.sidebar .nav-sidebar-button-container ul li{
+    width: var(--default-button-size);
+    background: violet;
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+.sidebar .nav-sidebar-button-container ul li a{
+    text-decoration: none;
+    color: var(--nav-sidebar-color);
+}
+
+
+/* MAIN */
+.main-content{
+    background-color: pink;
+    position:relative;
+    width: auto;
+    top: var(--navbar-max-height);
+    height: 100%;
+    margin-left: var(--nav-sidebar-max-width);
+}
+.main-top-content{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+.main-drop-down-input{
+    background-color: var(--default-button-background-color);
+}
+
+.revenue-container, .item-sold-container{
+    width: 250px;
+    height: 250px;
+    background-color: aquamarine;
+    border-radius: var(--default-border-radius);
+}
+.revenue-text{
+    padding: 10px;
+}
+.spacer{
+    height: 180px;
+}
+.revenue, .item-sold{
+    font-size: 16px;
+}
+.amount{
+    font-size: 26px;
+}
+.main-revenue-item-sold{
+    width: 90%;
+    margin: auto;
+}
+.revenue-item-sold-container{
+    display: flex;
+}
+.revenue-container{
+    margin-right: var(--default-spacing);
+}
+.item-sold-container{
+    background-color: orange;
+}
+.main-reports-container{
+    width: 90%;
+    margin: auto;
+    margin-top: 20px;
+}
+.main-reports{
+    display: flex;
+    justify-content: flex-start;
+}
+.main-top-sales{
+    padding: 10px;
+    max-width: 225px;
+    width: 225px;
+    background-color: brown;
+    border-radius: var(--default-border-radius);
+}
+.main-sales-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px;
+    margin-bottom: 15px;
+}
+.main-top-sales-product-solo-container{
+    display: flex;
+    align-items: center;
+}
+.main-top-sales-product-solo-container > div:first-child{
+    margin-right: 10px;
+}
+.main-top-sales-container > *{
+    margin-bottom: 10px;
+}
+.main-top-sales-container > div:last-child{
+    margin-bottom: 0;
+}
+
+.main-reports > div:first-child{
+    margin-right: var(--default-spacing);
+}
+
+.main-total-sales{
+    background-color:rgb(212, 212, 212);
+    border-radius: var(--default-border-radius);
+    width: 60%;
+}
+.main-total-sales-header{
+    display: flex;
+    padding: 15px;
+    justify-content: space-between;
+}
+.main-total-sales-chart{
+    display: flex;
+    justify-content: center;
+}
