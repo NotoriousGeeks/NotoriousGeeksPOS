@@ -6,7 +6,6 @@
     }
     # LOGIN
     function accountValidation($conn, $name, $password){
-        echo "Name";
         $sql = "SELECT * FROM admin WHERE admin_username = ?";
         $stmt = mysqli_prepare($conn, $sql);
         mysqli_stmt_bind_param($stmt, "s", $name);
@@ -111,5 +110,25 @@
             return false;
         }
     }
-    
+    function topSalesDisplay($conn){
+        try{
+            $sql = "SELECT * FROM products";
+            $result = mysqli_query($conn, $sql);
+            echo "<table border='1px'>";
+            echo "<tr><td>ID</td><td>Name</td><td>Quantity</td><td>Price</td><td>Category</td></tr>";
+            while($row = mysqli_fetch_assoc($result)){
+                echo "<tr><td>".$row['product_id']."</td><td>".$row['product_name']."</td><td>".$row['product_quantity']."</td><td>".$row['product_price']."</td><td>".$row['product_category']."</td></tr>";
+            }
+        echo "</table>";
+        // <div class="main-top-sales-product-solo-container">
+        //     <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
+        //     <div class="main-top-sales-product-information">
+        //         <p class="main-top-sales-product-name">Spanish Latte</p>
+        //         <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
+        //     </div>
+        // </div>
+        }catch(Exception $ex){
+
+        }
+    }
 ?>

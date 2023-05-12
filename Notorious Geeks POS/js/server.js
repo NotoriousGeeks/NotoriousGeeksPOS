@@ -8,8 +8,6 @@ function submitReceipt(e){
     let tax;
     let success = false;
     let reference = generateRandomString();
-    console.log((cash.value >= total.value) && (cash.value!="") || (paymentMethod == "gcash" || paymentMethod == "other"));
-    console.log((cash.value >= total.value) && (cash.value!=""));
     if(((cash.value >= total.value) && (cash.value!="")) || (paymentMethod == "gcash" || paymentMethod == "other")){
         body.childNodes.forEach((e)=>{
             if(e.getAttribute("data-id")){
@@ -61,4 +59,10 @@ function submitReceipt(e){
     }
 }
 
-function 
+function getDataWithDate(needDate){
+    $.post('../include/server.php', {need_date:needDate}, (e)=>{
+        console.log("Hellow")
+        console.log(JSON.parse(e));
+        buildChart(JSON.parse(e));
+    });
+}

@@ -1,5 +1,7 @@
 <?php 
-  session_start();
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
   require_once "../utils/session.validator.php";
   require_once "../include/functions.inc.php";
   ?>
@@ -10,9 +12,10 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
-    <link rel="stylesheet" href="../../css/main/dashboard.css">
-    <script src="../../js/server.js"></script>
+    <link rel="stylesheet" href="../../css/main/dashboard.css<?php echo "?".time()?>">
+    <script src="../../js/server.js<?php echo "?".time()?>"></script>
 </head>
 <body>
     <nav class="top-navbar">
@@ -34,11 +37,11 @@
     <section class="sidebar">
         <div class="nav-sidebar-button-container">
             <ul>
-                <li><a href="">DASHBOARD</a></li>
-                <li><a href="">INVENTORY</a></li>
+                <li><a href="">Dashboard</a></li>
+                <li><a href="product.management.php">Inventory</a></li>
                 <li><a href="">POS</a></li>
-                <li><a href="">SETTINGS</a></li>
-                <li><a href="">LOG OUT</a></li>
+                <li><a href="">Settings</a></li>
+                <li><a href="logout.php">Log Out</a></li>
             </ul>
         </div>
     </section>
@@ -80,42 +83,49 @@
                 <div class="main-top-sales">
                     <div class="main-sales-header">
                         <h2>Top Sales</h2>
-                        <a href="">See All</a>
+                        <a href="" class="main-top-sales-link">See All</a>
                     </div>
                     <div class="main-top-sales-container">
                         <div class="main-top-sales-product-solo-container">
-                            <div class="main-top-sales-product-image">image</div>
+                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
                             <div class="main-top-sales-product-information">
                                 <p class="main-top-sales-product-name">Spanish Latte</p>
-                                <p class="main-top-sales-product-sold-container">Item Sold<span class="main-top-sales-product-sold">56</span></p>
+                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
                             </div>
                         </div>
                         <div class="main-top-sales-product-solo-container">
-                            <div class="main-top-sales-product-image">image</div>
+                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
                             <div class="main-top-sales-product-information">
                                 <p class="main-top-sales-product-name">Spanish Latte</p>
-                                <p class="main-top-sales-product-sold-container">Item Sold<span class="main-top-sales-product-sold">56</span></p>
+                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
                             </div>
                         </div>
                         <div class="main-top-sales-product-solo-container">
-                            <div class="main-top-sales-product-image">image</div>
+                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
                             <div class="main-top-sales-product-information">
                                 <p class="main-top-sales-product-name">Spanish Latte</p>
-                                <p class="main-top-sales-product-sold-container">Item Sold<span class="main-top-sales-product-sold">56</span></p>
+                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
                             </div>
                         </div>
                         <div class="main-top-sales-product-solo-container">
-                            <div class="main-top-sales-product-image">image</div>
+                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
                             <div class="main-top-sales-product-information">
                                 <p class="main-top-sales-product-name">Spanish Latte</p>
-                                <p class="main-top-sales-product-sold-container">Item Sold<span class="main-top-sales-product-sold">56</span></p>
+                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
                             </div>
                         </div>
                         <div class="main-top-sales-product-solo-container">
-                            <div class="main-top-sales-product-image">image</div>
+                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
                             <div class="main-top-sales-product-information">
                                 <p class="main-top-sales-product-name">Spanish Latte</p>
-                                <p class="main-top-sales-product-sold-container">Item Sold<span class="main-top-sales-product-sold">56</span></p>
+                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
+                            </div>
+                        </div>
+                        <div class="main-top-sales-product-solo-container">
+                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
+                            <div class="main-top-sales-product-information">
+                                <p class="main-top-sales-product-name">Spanish Latte</p>
+                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
                             </div>
                         </div>
                     </div>
@@ -123,12 +133,9 @@
                 <div class="main-total-sales">
                     <div class="main-total-sales-header">
                         <h2>Total Sales</h2>
-                        <select name="" id="" class="main-drop-down-input">
-                            <option value="">May 11, 2023</option>
-                            <option value="">asd</option>
-                            <option value="">asd</option>
-                            <option value="">asd</option>
-                            <option value="">asd</option>
+                        <select onchange="changeContent()" class="main-drop-down-input" id="total-sales-drop-down">
+                            <option value="week" selected>Week</option>
+                            <option value="day">Day</option>
                         </select>
                     </div>
                     <div class="main-total-sales-chart">
@@ -138,6 +145,7 @@
             </div>
         </div>
     </main>
-    <script src="../../js/charts.js"></script>
+    <script src="../../js/dashboard.js<?php echo "?".time()?>"></script>
+    <script src="../../js/charts.js<?php echo "?".time()?>"></script>
 </body>
 </html>
