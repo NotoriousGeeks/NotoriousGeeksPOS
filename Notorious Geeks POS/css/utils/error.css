@@ -3,16 +3,28 @@
     background-color: #f9fabd;
     display:inline-block;
     border: 1px solid grey;
+    position: relative;
+    z-index: 10;
+    border-radius:5px;
+    filter: drop-shadow(0 0 5px rgba(48, 48, 48, 0.5));
 }
 .red{
     padding: 10px 20px;
     background-color: #F4D6D2;
     display:inline-block;
     border: 1px solid grey;
+    position: relative;
+    z-index: 10;
+    border-radius:5px;
+    filter: drop-shadow(0 0 5px rgba(48, 48, 48, 0.5));
 }
 .green{
     padding: 10px 20px;
     background-color: #e0f4d2;
     display:inline-block;
     border: 1px solid grey;
+    position: relative;
+    z-index: 10;
+    border-radius:5px;
+    filter: drop-shadow(0 0 5px rgba(48, 48, 48, 0.5));
 }

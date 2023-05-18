@@ -14,7 +14,7 @@ class Alert{
     function bodyOfAlert(){
         $color = $this->col;
         $message = $this->errMes;            
-        echo "<div class='$color'>$message</div>";
+        echo "<div class='$color' onclick='this.remove()'>$message.(Click to remove)</div>";
     }
 }
 function buildAlert($errMes,$color){
@@ -40,6 +40,9 @@ if(is_array($_GET)){
                     break;
                 case 'idexist':
                     $mess = "Product ID already exist.";
+                    break;
+                case 'accessdenied':
+                    $mess = "Access denied.";
                     break;
             }
             buildAlert($mess, "yellow");

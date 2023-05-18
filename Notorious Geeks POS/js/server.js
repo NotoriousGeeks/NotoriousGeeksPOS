@@ -8,7 +8,7 @@ function submitReceipt(e){
     let tax;
     let success = false;
     let reference = generateRandomString();
-    if(((cash.value >= total.value) && (cash.value!="")) || (paymentMethod == "gcash" || paymentMethod == "other")){
+    if(((Number(cash.value) >= Number(total.value)) && (cash.value!="")) || (paymentMethod == "gcash" || paymentMethod == "other")){
         body.childNodes.forEach((e)=>{
             if(e.getAttribute("data-id")){
                 let i = 0;
@@ -29,20 +29,17 @@ function submitReceipt(e){
                             pricePerProduct = price / quantity;
                             tax = price * .12;
                             $.post('../include/server.php', {product_id:id, product_name:name, product_quantity:quantity, product_price:price, product_price_per_item: pricePerProduct, product_tax:tax, product_payment_method:paymentMethod, reference_id:reference}, (e)=>{
-                                
+                                console.log(e);
                             });
                             break;                        
                     }
                     success = true;
                     i++;
                 })
-            }
-            
-            alert("Success");
-            
+            }            
         });
     }else{
-        alert("You dont have enough cash.");
+        alert("You don't have enough cash.");
     }
     if(success){
         if(paymentMethod == "cash" && !(total.value == cash.value)){
@@ -61,8 +58,6 @@ function submitReceipt(e){
 
 function getDataWithDate(needDate){
     $.post('../include/server.php', {need_date:needDate}, (e)=>{
-        console.log("Hellow")
-        console.log(JSON.parse(e));
         buildChart(JSON.parse(e));
     });
 }

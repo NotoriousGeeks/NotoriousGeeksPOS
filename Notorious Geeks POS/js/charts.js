@@ -58,5 +58,4 @@ function buildChart(val){
     }
     });
 }
-console.log(xValues);
-console.log(yValues);
+

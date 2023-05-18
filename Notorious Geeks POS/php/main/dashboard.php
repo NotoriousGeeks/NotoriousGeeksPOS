@@ -18,33 +18,7 @@
     <script src="../../js/server.js<?php echo "?".time()?>"></script>
 </head>
 <body>
-    <nav class="top-navbar">
-        <div class="left-logo">
-            <p class="left-logo-name">KOPI COLD BREW PRODUCTS</p>
-        </div>
-        <div class="right-content">
-            <div class="right-search">
-                <input type="text" class="right-search-input" value="Search" onclick="this.value = ''">
-            </div>
-            <div class="right-user-button-container">
-                <button>
-                    ADD PIC
-                    <img src="" alt="">
-                </button>
-            </div>
-        </div>
-    </nav>
-    <section class="sidebar">
-        <div class="nav-sidebar-button-container">
-            <ul>
-                <li><a href="">Dashboard</a></li>
-                <li><a href="product.management.php">Inventory</a></li>
-                <li><a href="">POS</a></li>
-                <li><a href="">Settings</a></li>
-                <li><a href="logout.php">Log Out</a></li>
-            </ul>
-        </div>
-    </section>
+    <?php require "../utils/navigation.php"?>
     <main class="main-content"> 
         <div class="main-top-content">
             <div class="main-title-top-content">
@@ -66,14 +40,14 @@
                     <div class="spacer"></div><!-- MIGHT REPLACE WITH IMAGE LATER -->
                     <div class="revenue-text">
                         <p class="revenue">Revenue</p>
-                        <p class="amount">Php 13,000</p>
+                        <p class="amount">Php <?php totalSalesFromAllProducts($conn)?></p>
                     </div>
                 </div>
                 <div class="item-sold-container">
                     <div class="spacer"></div><!-- MIGHT REPLACE WITH IMAGE LATER -->
                     <div class="revenue-text">
                         <p class="item-sold">Item Sold</p>
-                        <p class="amount">89</p>
+                        <p class="amount"><?php totalQuantitySold($conn)?></p>
                     </div>
                 </div>
             </div>
@@ -85,49 +59,8 @@
                         <h2>Top Sales</h2>
                         <a href="" class="main-top-sales-link">See All</a>
                     </div>
-                    <div class="main-top-sales-container">
-                        <div class="main-top-sales-product-solo-container">
-                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
-                            <div class="main-top-sales-product-information">
-                                <p class="main-top-sales-product-name">Spanish Latte</p>
-                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
-                            </div>
-                        </div>
-                        <div class="main-top-sales-product-solo-container">
-                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
-                            <div class="main-top-sales-product-information">
-                                <p class="main-top-sales-product-name">Spanish Latte</p>
-                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
-                            </div>
-                        </div>
-                        <div class="main-top-sales-product-solo-container">
-                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
-                            <div class="main-top-sales-product-information">
-                                <p class="main-top-sales-product-name">Spanish Latte</p>
-                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
-                            </div>
-                        </div>
-                        <div class="main-top-sales-product-solo-container">
-                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
-                            <div class="main-top-sales-product-information">
-                                <p class="main-top-sales-product-name">Spanish Latte</p>
-                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
-                            </div>
-                        </div>
-                        <div class="main-top-sales-product-solo-container">
-                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
-                            <div class="main-top-sales-product-information">
-                                <p class="main-top-sales-product-name">Spanish Latte</p>
-                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
-                            </div>
-                        </div>
-                        <div class="main-top-sales-product-solo-container">
-                            <div class="main-top-sales-product-image"><img src="../../img/dashboard/sample.jpg" alt=""></div>
-                            <div class="main-top-sales-product-information">
-                                <p class="main-top-sales-product-name">Spanish Latte</p>
-                                <p class="main-top-sales-product-sold-container">Item Sold <span class="main-top-sales-product-sold">56</span></p>
-                            </div>
-                        </div>
+                    <div class="main-top-sales-container">                    
+                    <?php topSalesDisplay($conn)?>
                     </div>
                 </div>
                 <div class="main-total-sales">
@@ -144,6 +77,7 @@
                 </div>
             </div>
         </div>
+        
     </main>
     <script src="../../js/dashboard.js<?php echo "?".time()?>"></script>
     <script src="../../js/charts.js<?php echo "?".time()?>"></script>
