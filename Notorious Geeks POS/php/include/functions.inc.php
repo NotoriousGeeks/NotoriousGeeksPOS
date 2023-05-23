@@ -86,6 +86,7 @@
             return true;
         }catch(Exception $ex){
             header("location: ../main/product.management.php?error=idexist");
+            
             // mysqli_close($conn);
             return false;
         }

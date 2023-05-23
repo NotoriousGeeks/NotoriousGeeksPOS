@@ -27,8 +27,18 @@
     
     <div class="main-content">
         <div>
+
             <div class="time_setter">Day, YYYY/DD/MM HH/MM/SS</div>
-            <input type="text" onchange="searchBox()">
+            <div class="category-buttons">
+                <button class="sandwich-item">Sandwich</button>
+                <button class="coldbrew-item">Cold Brew</button>
+                <button class="sodaseries-item">Soda Series</button>
+                <button class="blended-item">Blended</button>
+                <button class="addons-item">Add Ons</button>
+                <button class="milkyseries-item">Milky Series</button>
+                <button class="milktea-item">Milktea</button>
+                <button class="pastries-item">Pastries</button>
+            </div>
             <div class="container_pos">
                 <?php 
                     foreach(getProductData($conn) as $key => $value){
@@ -37,14 +47,17 @@
                         $product_category = $value["category"];
                         $product_price = $value["price"];
                         $product_quantity = $value["quantity"];
+                        $processed = strtolower(str_replace(' ', '',$product_category));
 
-                        echo    "<div class='wrapper' data-id='$product_id' onclick='display(this)'><div class='pos_top_menu'>
+                        echo    "<div class='wrapper' data-id='$product_id' onclick='display(this)'>
+                                <div class='background-div-per-item $processed-item'></div>
+                                <div class='pos_top_menu'>
                                 <h4>$product_name</h4>
                                 <h4>$product_category</h4>
                                 </div><div class='pos_middle_menu'>
-                                <h4>$product_price</h4>
+                                <h4>Price: $product_price</h4>
                                 </div><div class='pos_bottom_menu'>
-                                <h4 id='pos_product_quantity$product_id'>$product_quantity</h4>
+                                <h4>Quantity: </h4><h4 id='pos_product_quantity$product_id'>$product_quantity</h4>
                                 </div></div>";
                     }
                 ?>

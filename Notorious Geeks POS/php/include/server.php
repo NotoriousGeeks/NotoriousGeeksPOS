@@ -78,6 +78,3 @@ if(isset($_POST['need_date'])){
     }
     mysqli_close($conn);
 }
-if(isset($_POST[''])){
-    
-}

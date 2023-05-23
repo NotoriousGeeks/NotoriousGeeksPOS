@@ -90,4 +90,5 @@ function generateRandomString(strLength = 20) {
     }
     return randomString;
 }
+
 runOnce();

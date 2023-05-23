@@ -24,6 +24,7 @@ CREATE TABLE `sales` (
   `product_price` DOUBLE NOT NULL,
   `payment_method` VARCHAR(20) NOT NULL,
   `purchase_date` DATETIME NOT NULL,
+  `purchase_time` DATE NOT NULL,
   FOREIGN KEY (product_id) REFERENCES products(product_id),
   FOREIGN KEY (admin_username) REFERENCES admin(admin_username)
 );
@@ -36,6 +37,7 @@ CREATE TABLE `report` (
   `total_quantity_sold` INT NOT NULL,
   `total_tax` DOUBLE NOT NULL,
   `product_price_per_unit` DOUBLE NOT NULL,
+  `sales_date` DATE NOT NULL,
   FOREIGN KEY (product_id) REFERENCES products(product_id)
 );
 

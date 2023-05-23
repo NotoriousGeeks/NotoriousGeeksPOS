@@ -18,8 +18,10 @@
     <title>Document</title>
     <link rel="stylesheet" href="../../css/utils/navigation.css<?php echo "?".time()?>">
     <link rel="stylesheet" href="../../css/utils/error.css<?php echo "?".time()?>">
+    <link rel="stylesheet" href="../../css/main/product.management.css<?php echo "?".time()?>">
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
     <script src="../../js/server.js<?php echo "?".time()?>"></script>
+    
     
 </head>
 <body>
@@ -27,32 +29,35 @@
     
     
     <div class="main-content">
-    <?php 
-        echo "Welcome " . $_SESSION['user']. "!";
-        showData($conn); 
-    ?>
+      
+    <div>
         <h1>Product Management</h1>
-        <h3>ADD</h3>
+        <div id="product-buttons-container">
+            <button onclick="displayContents(this)" class="addButtons">Add</button>
+            <button onclick="displayContents(this)" class="editButtons">Edit</button>
+            <button onclick="displayContents(this)" class="deleteButtons">Delete</button>
+        </div>
         
-        <form action="../include/product.management.inc.php" method="post">
+        <form action="../include/product.management.inc.php" method="post" id="addForm">
+            <h3>ADD</h3>
             <div>
-                <label>Product ID</label>
+                <label>Product ID</label><br>
                 <input type="text" name="productID" id="productID" required>
             </div>
             <div>
-                <label>Product Name</label>
+                <label>Product Name</label><br>
                 <input type="text" name="productName" id="productName" required>
             </div>
             <div>
-                <label>Product Price</label>
+                <label>Product Price</label><br>
                 <input type="text" name="productPrice" id="productPrice" required>
             </div>
             <div>
-                <label>Product Quantity</label>
+                <label>Product Quantity</label><br>
                 <input type="text" name="productQuantity" id="productQuantity" required>
             </div>
             <div>
-                <label>Product Category</label>
+                <label>Product Category</label><br>
                 <select name="productCategory" id="productCategory">
                     <option value="" selected>Select Category</option>
                     <option value="Sandwich">Sandwich</option>
@@ -71,14 +76,15 @@
 
             
         </form>
-        <h3>EDIT</h3>
-        <form action="../include/product.management.inc.php" method="post">
+        
+        <form action="../include/product.management.inc.php" method="post" id="editForm">
+            <h3>EDIT</h3>
             <div>
-                <label>Product ID</label>
+                <label>Product ID</label><br>
                 <input type="text" name="productID" id="productID" required>
             </div>
             <div>
-                <label>Product Old Name</label>
+                <label>Product Old Name</label><br>
                 <select name="productOldName" id="productOldName">
                     <option value="" selected>Select Category</option>
                     <?php
@@ -88,19 +94,19 @@
                 </select>
             </div>
             <div>
-                <label>Product New Name</label>
+                <label>Product New Name</label><br>
                 <input type="text" name="productName" id="productName" required>
             </div>
             <div>
-                <label>Product Price</label>
+                <label>Product Price</label><br>
                 <input type="text" name="productPrice" id="productPrice" required>
             </div>
             <div>
-                <label>Product Quantity</label>
+                <label>Product Quantity</label><br>
                 <input type="text" name="productQuantity" id="productQuantity" required>
             </div>
             <div>
-                <label>Product Category</label>
+                <label>Product Category</label><br>
                 <select name="productCategory" id="productCategory">
                     <option value="" selected>Select Category</option>
                     <option value="Sandwich">Sandwich</option>
@@ -119,10 +125,11 @@
 
             
         </form>
-        <h3>DELETE</h3>
-        <form action="../include/product.management.inc.php" method="post">
+        
+        <form action="../include/product.management.inc.php" method="post" id="deleteForm">
+            <h3>DELETE</h3>
             <div>
-            <label>Product ID</label>
+            <label>Product ID</label><br>
                 <select name="productID" id="productID">
                     <option value="" selected>Select Category</option>
                     <?php
@@ -131,7 +138,7 @@
                 </select>
             </div>
             <div>
-            <label>Product Name</label>
+            <label>Product Name</label><br>
                 <select name="productName" id="productName">
                     <option value="" selected>Select Category</option>
                     <?php
@@ -145,7 +152,15 @@
             
         </form>
     </div>
+    <div>
+    <?php 
+        echo "Welcome " . $_SESSION['user']. "!";
+        showData($conn); 
+    ?>
+    </div>
+    </div>
     <!-- <script src="../../js/product.management.js"></script> -->
+    <script src="../../js/product.management.js<?php echo "?".time()?>"></script>
 <?php
     require "../utils/footer.php";
 ?>

@@ -1,0 +1,36 @@
+h3{
+    font-size: 20px;
+    border-bottom: 1px solid white;
+    display: inline;
+}
+form{
+    margin-top: 20px;
+}
+form div{
+    margin-top: 5px;
+}
+input{
+    background-color: grey;
+}
+#editForm, #deleteForm{
+    display: none;
+}
+#product-buttons-container > *{
+    width: 100px;
+    background-color: transparent;
+    color: white;
+    border: none;
+    border-bottom: 1px solid white;
+    transition: .2s;
+}
+#product-buttons-container > *:focus{
+    background-color: white;
+    color: black;
+}
+.main-content{
+    display: flex;
+    flex-direction: row;
+}
+.main-content > *{
+    margin-right: 20px;
+}

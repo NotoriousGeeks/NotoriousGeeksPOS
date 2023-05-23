@@ -1,18 +1,16 @@
-$.ajax('try.php', //RECEIVE DATA FROM SERVER/PHP
-{
-    success:function(data){
-        alert("DONE");
-        alert(data);
-        
-    },
-    error: function() {
-        alert('There was some error performing the AJAX call!');
+function displayContents(e){
+    document.querySelector("#addForm").style.display="none";
+    document.querySelector("#editForm").style.display="none";
+    document.querySelector("#deleteForm").style.display="none";
+    switch(e.getAttribute("class")){
+        case "addButtons":
+            document.querySelector("#addForm").style.display="block";
+            break;
+        case "editButtons":
+            document.querySelector("#editForm").style.display="block";
+            break;
+        case "deleteButtons":
+            document.querySelector("#deleteForm").style.display="block";
+            break;
     }
-});
-
-//SEND DATA TO SERVER/PHP
-$.post('try2.php', { asim: "Asim" }, function(response) {
-    alert(response);
-});  
-        
-
+}

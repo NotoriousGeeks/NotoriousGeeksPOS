@@ -1,4 +1,4 @@
-function submitReceipt(e){
+function submitReceipt(e){//pos.php
     let body = document.querySelector("#pos_data_table");
     let cash = document.querySelector("#cash_in_hand");
     let paymentMethod = document.querySelector("#payment_method").value;
@@ -28,7 +28,7 @@ function submitReceipt(e){
                             price = tempPrice[1];
                             pricePerProduct = price / quantity;
                             tax = price * .12;
-                            $.post('../include/server.php', {product_id:id, product_name:name, product_quantity:quantity, product_price:price, product_price_per_item: pricePerProduct, product_tax:tax, product_payment_method:paymentMethod, reference_id:reference}, (e)=>{
+                            $.post('../include/server.php', {product_id:id, product_name:name, product_quantity:quantity, product_price:price, product_price_per_item: pricePerProduct, product_tax:tax.toFixed(2), product_payment_method:paymentMethod, reference_id:reference}, (e)=>{
                                 console.log(e);
                             });
                             break;                        
@@ -58,6 +58,6 @@ function submitReceipt(e){
 
 function getDataWithDate(needDate){
     $.post('../include/server.php', {need_date:needDate}, (e)=>{
-        buildChart(JSON.parse(e));
+        buildChart(JSON.parse(e));//chart.js
     });
 }
