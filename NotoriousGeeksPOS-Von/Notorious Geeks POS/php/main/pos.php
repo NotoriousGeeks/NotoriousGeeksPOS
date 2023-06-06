@@ -43,7 +43,7 @@
     ?>
     
     <div class="main-content">
-        <div>
+        <div class="main-display">
 
             <div class="time_setter">Day, YYYY/DD/MM HH/MM/SS</div>
             <div class="category-buttons">
@@ -84,21 +84,30 @@
             </div>
         </div>
         <div class="form-pos">
-           
+                
+                <div class="receipt-info">
+                    <h3>KOPI COLD BREW</h3>
+                    <p class="address">393 G. De Borja St. Pateros, Philippines</p>
+                    <p class="reference">Reference ID:</p>
+                </div>
+                
                 <div class="display">
                     
                 </div>
                 <div class="receipt-bottom">
                     <hr>
                     <p>Total: Php </p><p class="receipt-total">0</p><br>
-                    <p>Money: Php </p><p class="receipt-money">0</p><br>
-                    <p>Change: Php </p><p class="receipt-change">0</p><br>
+                    <div class="money-change-div">
+                        <p>Money: Php <span class="receipt-money">0</span></p>
+                        <p>Change: Php <span class="receipt-change">0</span></p>
+                    </div>
                 </div>
                 
-                  
-                <input type="button" onclick="submitReceipt(this)" value="Pay">
-                <input type="button" onclick="window.location.href='void.php'" value="Void">
-            
+                <div class="receipt-bottom-buttons">
+                    <input type="button" onclick="submitReceipt(this)" value="Pay">
+                    <input type="button" onclick="window.location.href='void.php'" value="Void">
+                    <!-- <input type="button" onclick="window.print()" value="Print"> -->
+                </div>
                 
             
         </div>

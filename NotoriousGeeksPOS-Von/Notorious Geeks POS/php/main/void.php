@@ -17,14 +17,16 @@
     <link rel="icon" type="image/x-icon" href="../../img/homepage/logo.jpg">
     <title>Kopi Cold Brew</title>
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <link rel="stylesheet" href="../../css/main/void.css<?php echo "?".time()?>">
     <script src="../../js/server.js<?php echo "?".time()?>"></script>
     <script src="../../js/void.js<?php echo "?".time()?>"></script>
 </head>
 <body>
     <div class="container">
         <div class="main">
-            <!-- <form action="../include./void.inc.php"> -->
-            <div>
+        <button onclick="window.location.href = 'dashboard.php'" class="back-button">Back</button>
+            
+            <div class="void-potential-list">
                 <?php
                     $res = getReferenceIdFromSales($conn);
                     echo "<table>";
@@ -47,15 +49,15 @@
                     echo "</table>";
                 ?>
             </div>
-            <div>
+            <div class="admin-authorization-div">
                 <h2>Admin authorization</h2>
-                <input type="text" name="username" placeholder="Admin Name"><br>
-                <input type="password" name="password" placeholder="Password">
+                <input type="text" name="username" placeholder="Admin Name" required><br>
+                <input type="password" name="password" placeholder="Password" required>
             </div>
-            <div>
+            <div class="admin-authorization-button-div">
                 <button onclick="voidAnItem()">Void Reference ID</button>
             </div>
-            <!-- </form> -->
+            
         </div>
     </div>
 </body>

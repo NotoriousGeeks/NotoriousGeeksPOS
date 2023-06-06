@@ -7,9 +7,19 @@ function submitReceipt(e){//pos.php
     let tax;
     let success = false;
     let reference = generateRandomString();
-    alert(parseFloat(cash) + parseFloat(total))
+    if(!parseFloat(cash) < parseFloat(total)){
+        document.querySelector(".receipt-money").textContent = cash;
+        document.querySelector(".receipt-change").textContent = parseFloat(cash) - parseFloat(total);
+        document.querySelector(".reference").textContent += reference;
+    }else{
+        alert("Insufficient Cash");
+        return;
+    }
+    window.print();
+    // return;
+    // alert(parseFloat(cash) + parseFloat(total))
     if(((Number(cash) >= Number(total)) && (cash!=""))){
-        alert("Working")
+        // alert("Working")
         body.childNodes.forEach((e)=>{
             if(e.getAttribute("data-id")){
                 let i = 0;
@@ -68,7 +78,7 @@ function voidItem(reference_id, username, password){
     $.post('../include/server.php', {accountValidation:defaultValue, user:username, pass:password}, (e)=>{
         if(e){
             $.post('../include/server.php', {void:defaultValue, referenceid:reference_id}, (j)=>{
-                alert(j);
+                alert(e);
             });
         }else{
             return e;

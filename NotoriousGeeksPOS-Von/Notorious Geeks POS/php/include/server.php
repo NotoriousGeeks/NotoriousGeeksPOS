@@ -117,24 +117,24 @@ if(isset($_POST['accountValidation'])){
     $sql = "SELECT * FROM admin";
     $result = mysqli_query($conn, $sql);
     while($row = mysqli_fetch_assoc($result)){
-        if($row["admin_username"] == $username && $row["password"] == $password && $row["admin_type"] == "super"){
+        if($row["admin_username"] == $_POST['username'] && $row["password"] == $_POST['password'] && $row["admin_type"] == "super"){
             echo true;
         }
     }
     }catch(Exception $ex){
-        echo $ex;
+        echo false;
     }
 }
 if(isset($_POST["void"])){
     try{
         $sql = "SELECT * FROM sales WHERE reference_id = ?";
         $stmt = mysqli_prepare($conn, $sql);
-        mysqli_stmt_bind_param($stmt, "s", $row["referenceid"]);
+        mysqli_stmt_bind_param($stmt, "s", $_POST["referenceid"]);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
 
         while($row = mysqli_fetch_assoc($result)){
-            $sequel = "UPDATE report SET total_sales = total_sales - ?, total_quantity_sold = ? WHERE product_id = ?";
+            $sequel = "UPDATE report SET total_sales = total_sales - ?, total_quantity_sold = total_quantity_sold - ? WHERE product_id = ?";
             $stmt = mysqli_prepare($conn, $sequel);
             mysqli_stmt_bind_param($stmt, "sss",$row["product_sales"], $row["product_quantity"], $row["product_id"]);
             mysqli_stmt_execute($stmt);
@@ -146,10 +146,10 @@ if(isset($_POST["void"])){
         }
         $sql = "UPDATE sales SET void = 1 WHERE reference_id = ?";
         $stmt = mysqli_prepare($conn, $sql);
-        mysqli_stmt_bind_param($stmt, "s", $row["referenceid"]);
+        mysqli_stmt_bind_param($stmt, "s", $_POST["referenceid"]);
         mysqli_stmt_execute($stmt);
-        return "SUCCESS";
+        return true;
     }catch(Exception $ex){
-        echo $ex;
+        echo false;
     }
 }

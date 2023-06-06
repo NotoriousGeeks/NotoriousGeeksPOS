@@ -88,22 +88,13 @@ function changeCashVisibility(e){
     e.value == "cash"?$("#cash_in_hand").css("display", "inline"):$("#cash_in_hand").css("display", "none");
 }
 
-function generateRandomString(strLength = 20) {
-    let characters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function generateRandomString(strLength = 15) {
+    let characters = "0123456789";
     let randomString = "";
     for (let i = 0; i < strLength; i++) {
         randomString += characters[(Math.floor(Math.random() * (characters.length - 1)))];
     }
     return randomString;
-}
-
-function printReceipt(){
-    let printContents = document.getElementById("printReceipt");
-    let printWindow = window.open('', '', 'left=0, top=0, width=800, height=500, toolbar=0, scrollbars=0, status=0');
-    printWindow.document.write(printContents.innerHTML);
-    printWindow.document.close();
-    printWindow.focus();
-    printWindow.print();
 }
 
 runOnce();

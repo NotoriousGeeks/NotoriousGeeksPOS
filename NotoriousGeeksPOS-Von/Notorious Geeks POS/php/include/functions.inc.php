@@ -192,7 +192,7 @@
     }
 
     function getReferenceIdFromSales($conn){
-        $sql = "SELECT reference_id, purchase_date, product_sales, product_name FROM sales ";
+        $sql = "SELECT reference_id, purchase_date, product_sales, product_name FROM sales WHERE void = 0";
         $result = mysqli_query($conn, $sql);
         $res = array();
         while($row = mysqli_fetch_assoc($result)){

@@ -121,11 +121,11 @@
         <form action="../include/product.management.inc.php" method="post" enctype="multipart/form-data" id="editForm">
             <h3>EDIT</h3>
             <div>
-                <label>Product ID</label><br>
+                <div>Product ID</div>
                 <input type="text" name="productID" id="productID" required>
             </div>
             <div>
-                <label>Product Old Name</label><br>
+                <div>Product Old Name</div>
                 <select name="productOldName" id="productOldName">
                     <option value="" selected>Select Category</option>
                     <?php
@@ -135,19 +135,19 @@
                 </select>
             </div>
             <div>
-                <label>Product New Name</label><br>
+                <div>Product New Name</div>
                 <input type="text" name="productName" id="productName" required>
             </div>
             <div>
-                <label>Product Price</label><br>
+                <div>Product Price</div>
                 <input type="text" name="productPrice" id="productPrice" required>
             </div>
             <div>
-                <label>Product Quantity</label><br>
+                <div>Product Quantity</div>
                 <input type="text" name="productQuantity" id="productQuantity" required>
             </div>
             <div>
-                <label>Product Category</label><br>
+                <div>Product Category</div>
                 <select name="productCategory" id="productCategory">
                     <option value="" selected>Select Category</option>
                     <option value="Sandwich">Sandwich</option>
