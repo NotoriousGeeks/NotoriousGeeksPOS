@@ -14,9 +14,6 @@
             <p class="left-logo-name">KOPI COLD BREW PRODUCTS</p>
         </div>
         <div class="right-content">
-            <div class="right-search">
-                <input type="text" class="right-search-input" value="Search" onclick="this.value = ''">
-            </div>
             <div class="right-user-button-container"></div>
         </div>
     </nav>

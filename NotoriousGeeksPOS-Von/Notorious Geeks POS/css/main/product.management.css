@@ -13,7 +13,7 @@ form div{
 input{
     background-color: grey;
 }
-#addForm, #editForm, #deleteForm{
+#addForm, #editForm{
     display: none;
 }
 #product-buttons-container > *{
@@ -82,12 +82,12 @@ input{
     padding: 0 5px;
     margin: 5px 0;
 }
-form div div{
+form div div div{
     width: 150px;
     /* background-color: aqua; */
     display: inline-block;
 }
-form div input[type="text"]{
+form div div input[type="text"]{
     height: 30px;
 }
 input[type="submit"]{
@@ -101,6 +101,17 @@ input[type="submit"]{
 }
 .danger{
     background-color: rgba(255, 0, 0, 0.38);
+}
+.editDiv{
+    display: flex;
+    flex-direction: column;
+
+}
+.editDiv h3{
+    width: auto;
+}
+#editForm{
+    justify-content: space-between;
 }
 /*#endregion UTILS*/
 /*CASTILLO, VON ANDREW M.*/

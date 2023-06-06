@@ -28,61 +28,64 @@ function createNewData(e){
     let td = document.createElement("td");
     let tdPrice = document.createElement("td");
     let tdQuantity = document.createElement("td");
-    $.post('../include/server.php', { id: e }, function(response) {
-        let result = JSON.parse(response);
-        let ifExist = document.getElementById(e);
-        // let posTotal = document.querySelector("#pos_total");
-        let receiptTotal = document.querySelector(".receipt-total");
-        if(ifExist == null){
-            td.textContent = result['name'];
-            tdQuantity.textContent = 1 +" x";
-            tdQuantity.setAttribute("id", result["id"]);
-            tdPrice.textContent = "Php "+result["price"];
-            tdPrice.setAttribute("id", "price"+result["id"]);
-            tr.setAttribute("onclick", "minus(this)");
-            tr.setAttribute("data-id", e);
-            tr.appendChild(td);
-            tr.appendChild(tdQuantity);
-            tr.appendChild(tdPrice);
-            table.appendChild(tr);
-            // posTotal.value = Number(posTotal.value) + Number(result["price"]);
-            receiptTotal.textContent = Number(receiptTotal.textContent) + Number(result["price"]);
-        }else{
-            let tdAddQuantity = document.getElementById(e);
-            let tdProcessedQuantity = tdAddQuantity.textContent.split(" ");
-            tdAddQuantity.textContent = (parseInt(tdProcessedQuantity[0])+1)+" x";
+    let displayQuantity = document.querySelector("#pos_product_quantity"+e);
+    if(parseInt(displayQuantity.textContent) > 0){
+        $.post('../include/server.php', { id: e }, function(response) {
+            let result = JSON.parse(response);
+            let ifExist = document.getElementById(e);
+            // let posTotal = document.querySelector("#pos_total");
+            let receiptTotal = document.querySelector(".receipt-total");
+            if(ifExist == null){
+                td.textContent = result['name'];
+                tdQuantity.textContent = 1 +" x";
+                tdQuantity.setAttribute("id", result["id"]);
+                tdPrice.textContent = "Php "+result["price"];
+                tdPrice.setAttribute("id", "price"+result["id"]);
+                tr.setAttribute("onclick", "minus(this)");
+                tr.setAttribute("data-id", e);
+                tr.appendChild(td);
+                tr.appendChild(tdQuantity);
+                tr.appendChild(tdPrice);
+                table.appendChild(tr);
+                // posTotal.value = Number(posTotal.value) + Number(result["price"]);
+                receiptTotal.textContent = Number(receiptTotal.textContent) + Number(result["price"]);
+            }else{
+                let tdAddQuantity = document.getElementById(e);
+                let tdProcessedQuantity = tdAddQuantity.textContent.split(" ");
+                tdAddQuantity.textContent = (parseInt(tdProcessedQuantity[0])+1)+" x";
+                
+                let tdAddPrice = document.getElementById("price"+e);
+                let tdProcessedPrice = tdAddPrice.textContent.split(" ");
+                tdAddPrice.textContent = "Php "+ (parseInt(tdProcessedPrice[1]) + (parseInt(tdProcessedPrice[1]) / (parseInt(tdProcessedQuantity[0]))));
+                // posTotal.value = (parseInt(posTotal.value) + parseInt(tdProcessedPrice[1])/tdProcessedQuantity[0]);
+                receiptTotal.textContent = (parseInt(receiptTotal.textContent) + parseInt(tdProcessedPrice[1])/tdProcessedQuantity[0]);
+            }
             
-            let tdAddPrice = document.getElementById("price"+e);
-            let tdProcessedPrice = tdAddPrice.textContent.split(" ");
-            tdAddPrice.textContent = "Php "+ (parseInt(tdProcessedPrice[1]) + (parseInt(tdProcessedPrice[1]) / (parseInt(tdProcessedQuantity[0]))));
-            // posTotal.value = (parseInt(posTotal.value) + parseInt(tdProcessedPrice[1])/tdProcessedQuantity[0]);
-            receiptTotal.textContent = (parseInt(receiptTotal.textContent) + parseInt(tdProcessedPrice[1])/tdProcessedQuantity[0]);
-        }
-        let displayQuantity = document.querySelector("#pos_product_quantity"+e);
-        displayQuantity.textContent = parseInt(displayQuantity.textContent) - 1;
-    }); 
-    
+            displayQuantity.textContent = parseInt(displayQuantity.textContent) - 1;
+        }); 
+    }
 }
 
 function minus(e){
-        // let posTotal = document.querySelector("#pos_total");
-        let receiptTotal = document.querySelector(".receipt-total");
+    // let posTotal = document.querySelector("#pos_total");
+    let receiptTotal = document.querySelector(".receipt-total");
 
-        let tdPrice = document.getElementById("price"+e.getAttribute("data-id"));
-        let tdQuantity = document.getElementById(e.getAttribute("data-id"));
-        let tdProcessedQuantity = tdQuantity.textContent.split(" ");
-        let tdProcessedPrice = tdPrice.textContent.split(" ");
-        let displayQuantity = document.querySelector("#pos_product_quantity"+e.getAttribute("data-id"));
+    let tdPrice = document.getElementById("price"+e.getAttribute("data-id"));
+    let tdQuantity = document.getElementById(e.getAttribute("data-id"));
+    let tdProcessedQuantity = tdQuantity.textContent.split(" ");
+    let tdProcessedPrice = tdPrice.textContent.split(" ");
+    let displayQuantity = document.querySelector("#pos_product_quantity"+e.getAttribute("data-id"));
+    
+    tdQuantity.textContent = (parseInt(tdProcessedQuantity[0]) - 1) + " x";
+    tdPrice.textContent = "Php "+(parseInt(tdProcessedPrice[1]) - (parseInt(tdProcessedPrice[1]) / (parseInt(tdProcessedQuantity[0]))));
+    // posTotal.value = (parseInt(posTotal.value) - parseInt(tdProcessedPrice[1])/tdProcessedQuantity[0]);
+    receiptTotal.textContent = (parseInt(receiptTotal.textContent) - parseInt(tdProcessedPrice[1])/tdProcessedQuantity[0])
+    displayQuantity.textContent = parseInt(displayQuantity.textContent) + 1;
 
-        tdQuantity.textContent = (parseInt(tdProcessedQuantity[0]) - 1) + " x";
-        tdPrice.textContent = "Php "+(parseInt(tdProcessedPrice[1]) - (parseInt(tdProcessedPrice[1]) / (parseInt(tdProcessedQuantity[0]))));
-        // posTotal.value = (parseInt(posTotal.value) - parseInt(tdProcessedPrice[1])/tdProcessedQuantity[0]);
-        receiptTotal.textContent = (parseInt(receiptTotal.textContent) - parseInt(tdProcessedPrice[1])/tdProcessedQuantity[0])
-        displayQuantity.textContent = parseInt(displayQuantity.textContent) + 1;
-
-        if(tdPrice.textContent == "Php 0" && tdQuantity.textContent == "0 x"){
-            e.remove();
-        }
+    if(tdPrice.textContent == "Php 0" && tdQuantity.textContent == "0 x"){
+        e.remove();
+    }
+    
 }
 function changeCashVisibility(e){
     e.value == "cash"?$("#cash_in_hand").css("display", "inline"):$("#cash_in_hand").css("display", "none");

@@ -9,7 +9,7 @@ function displayContents(e){
             document.querySelector(".pm-title").textContent="ADD PRODUCT/S";
             break;
         case "editButtons":
-            document.querySelector("#editForm").style.display="block";
+            document.querySelector("#editForm").style.display="flex";
             document.querySelector(".pm-title").textContent="EDIT PRODUCT/S";
             break;
         // case "deleteButtons":

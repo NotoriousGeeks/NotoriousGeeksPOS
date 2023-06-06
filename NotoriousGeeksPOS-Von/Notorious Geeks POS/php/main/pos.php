@@ -28,9 +28,6 @@
             <p class="left-logo-name">KOPI COLD BREW PRODUCTS</p>
         </div>
         <div class="right-content">
-            <div class="right-search">
-                <input type="text" class="right-search-input" value="Search" onclick="this.value = ''">
-            </div>
             <div class="right-user-button-container"></div>
         </div>
     </nav>
@@ -47,14 +44,15 @@
 
             <div class="time_setter">Day, YYYY/DD/MM HH/MM/SS</div>
             <div class="category-buttons">
-                <button class="sandwich-item">Sandwich</button>
-                <button class="coldbrew-item">Cold Brew</button>
-                <button class="sodaseries-item">Soda Series</button>
-                <button class="blended-item">Blended</button>
-                <button class="addons-item">Add Ons</button>
-                <button class="milkyseries-item">Milky Series</button>
-                <button class="milktea-item">Milktea</button>
-                <button class="pastries-item">Pastries</button>
+                <button class="sandwich-item" onclick="getDataBasedOnCategoryButton(this)" value="All">All</button>
+                <button class="sandwich-item" onclick="getDataBasedOnCategoryButton(this)" value="Sandwich">Sandwich</button>
+                <button class="coldbrew-item" onclick="getDataBasedOnCategoryButton(this)" value="Cold Brew">Cold Brew</button>
+                <button class="sodaseries-item" onclick="getDataBasedOnCategoryButton(this)" value="Soda Series">Soda Series</button>
+                <button class="blended-item" onclick="getDataBasedOnCategoryButton(this)" value="Blended">Blended</button>
+                <button class="addons-item" onclick="getDataBasedOnCategoryButton(this)" value="Add Ons">Add Ons</button>
+                <button class="milkyseries-item" onclick="getDataBasedOnCategoryButton(this)" value="Milky Series">Milky Series</button>
+                <button class="milktea-item" onclick="getDataBasedOnCategoryButton(this)" value="Milktea">Milktea</button>
+                <button class="pastries-item" onclick="getDataBasedOnCategoryButton(this)" value="Pastries">Pastries</button>
             </div>
             <div class="container_pos">
                 <?php 
@@ -66,7 +64,7 @@
                         $product_quantity = $value["quantity"];
                         $product_image = $value["image"];
                         $processed = strtolower(str_replace(' ', '',$product_category));
-
+                        
                         echo    "<div class='wrapper' data-id='$product_id' onclick='display(this)'>
                                 <div class='background-div-per-item $processed-item'></div>
                                 <div class='wrapper-img-container'><img class='wrapper-img' src='../../img/uploaded/$product_image'></div>

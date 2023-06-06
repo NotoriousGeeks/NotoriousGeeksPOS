@@ -79,6 +79,9 @@ if(is_array($_GET)){
                 case 'accountrecovered':
                     $mess = "Account edit successful";
                     break;
+                case 'voidsuccess':
+                    $mess = "Void Successful";
+                    break;
             }
             buildAlert($mess, "green");
         }

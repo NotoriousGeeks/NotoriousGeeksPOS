@@ -69,7 +69,7 @@ if(isset($_POST['need_date'])){
                 $dateToText = new DateTime($row["purchase_date"]);
                 $dateResult = $dateToText->format("l");
 
-                $arr[] = array("sales_id"=>$row["sales_id"],"product_id"=>$row["product_id"], "reference_id"=>$row["reference_id"], "product_name"=>$row["product_name"], "product_price"=>$row["product_price"],"product_sales"=>$row["product_sales"], "product_quantity"=>$row["product_quantity"], "payment_method"=>$row["payment_method"], "purchase_date"=>$row["purchase_date"], "purchase_time"=>$row["purchase_time"], "day"=>$dateResult, "void"=>$row["void"]);
+                $arr[] = array("sales_id"=>$row["sales_id"],"product_id"=>$row["product_id"], "reference_id"=>$row["reference_id"], "product_name"=>$row["product_name"], "product_price"=>$row["product_price"],"product_sales"=>$row["product_sales"], "product_quantity"=>$row["product_quantity"], "purchase_date"=>$row["purchase_date"], "purchase_time"=>$row["purchase_time"], "day"=>$dateResult, "void"=>$row["void"]);
             }
             echo json_encode($arr);
         }
@@ -152,4 +152,7 @@ if(isset($_POST["void"])){
     }catch(Exception $ex){
         echo false;
     }
+}
+if(isset($_POST["getCategory"])){
+    echo json_encode(getProductData($conn));
 }

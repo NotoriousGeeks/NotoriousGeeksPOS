@@ -18,7 +18,6 @@
     <link rel="stylesheet" href="../../css/main/dashboard.css<?php echo "?".time()?>">
     
     <script src="../../js/server.js<?php echo "?".time()?>"></script>
-    <script src="../../js/disabler.js<?php echo "?".time()?>"></script>
 </head>
 <body>
     <nav class="top-navbar">
@@ -26,9 +25,6 @@
             <p class="left-logo-name">KOPI COLD BREW PRODUCTS</p>
         </div>
         <div class="right-content">
-            <div class="right-search">
-                <input type="text" class="right-search-input" value="Search" onclick="this.value = ''">
-            </div>
             <div class="right-user-button-container"></div>
         </div>
     </nav>
@@ -79,7 +75,7 @@
                         <h2>Total Sales</h2>
                         <select onchange="changeContent()" class="main-drop-down-input" id="total-sales-drop-down">
                             <option value="week" selected>Week</option>
-                            <option value="day">Day</option>
+                            
                         </select>
                     </div>
                     <div class="main-total-sales-chart">

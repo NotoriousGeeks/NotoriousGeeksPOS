@@ -109,6 +109,7 @@
                 </select>
             </div>
             <div class="dontinclude">
+                <div>Image</div><br>
                 <input type="file" name="productImage" required>
             </div>
             <div class="dontinclude">
@@ -119,53 +120,64 @@
         </form>
         
         <form action="../include/product.management.inc.php" method="post" enctype="multipart/form-data" id="editForm">
-            <h3>EDIT</h3>
-            <div>
-                <div>Product ID</div>
-                <input type="text" name="productID" id="productID" required>
+            <div class="editDiv">
+                <h3>EDIT</h3>
+                <div>
+                    <div>Product ID</div>
+                    <select name="productID" id="productID" required>
+                        <option value="" selected>Select Category</option>
+                        <?php
+                            echo selectBuilder($conn, "id");
+                        ?>
+                    </select>
+                </div>
+                <div>
+                    <div>Product Old Name</div>
+                    <select name="productOldName" id="productOldName" required>
+                        <option value="" selected>Select Category</option>
+                        <?php
+                            echo selectBuilder($conn, "name");
+                        ?>
+                    </select>
+                </div>
+                <div>
+                    <div>Product New Name</div>
+                    <input type="text" name="productName" id="productName" required>
+                </div>
+                <div>
+                    <div>Product Price</div>
+                    <input type="text" name="productPrice" id="productPrice" required>
+                </div>
+                <div>
+                    <div>Product Quantity</div>
+                    <input type="text" name="productQuantity" id="productQuantity" required>
+                </div>
+                <div>
+                    <div>Product Category</div>
+                    <select name="productCategory" id="productCategory">
+                        <option value="" selected>Select Category</option>
+                        <option value="Sandwich">Sandwich</option>
+                        <option value="Cold Brew">Cold Brew</option>
+                        <option value="Soda Series">Soda Series</option>
+                        <option value="Blended">Blended</option>
+                        <option value="Add Ons">Add Ons</option>
+                        <option value="Milky Series">Milky Series</option>
+                        <option value="Milktea">Milktea</option>
+                        <option value="Pastries">Pastries</option>
+                    </select>
+                </div>
+                <div>
+                    <div>Image</div><br>
+                    <input type="file" name="productImage" required>
+                </div>
+                <div>
+                    <input type="submit" value="Edit Product" name="editProduct">
+                </div>
             </div>
             <div>
-                <div>Product Old Name</div>
-                <select name="productOldName" id="productOldName">
-                    <option value="" selected>Select Category</option>
-                    <?php
-                        
-                        echo selectBuilder($conn, "name");
-                    ?>
-                </select>
+                <?php showData($conn)?>
             </div>
-            <div>
-                <div>Product New Name</div>
-                <input type="text" name="productName" id="productName" required>
-            </div>
-            <div>
-                <div>Product Price</div>
-                <input type="text" name="productPrice" id="productPrice" required>
-            </div>
-            <div>
-                <div>Product Quantity</div>
-                <input type="text" name="productQuantity" id="productQuantity" required>
-            </div>
-            <div>
-                <div>Product Category</div>
-                <select name="productCategory" id="productCategory">
-                    <option value="" selected>Select Category</option>
-                    <option value="Sandwich">Sandwich</option>
-                    <option value="Cold Brew">Cold Brew</option>
-                    <option value="Soda Series">Soda Series</option>
-                    <option value="Blended">Blended</option>
-                    <option value="Add Ons">Add Ons</option>
-                    <option value="Milky Series">Milky Series</option>
-                    <option value="Milktea">Milktea</option>
-                    <option value="Pastries">Pastries</option>
-                </select>
-            </div>
-            <div>
-                <input type="file" name="productImage" required>
-            </div>
-            <div>
-                <input type="submit" value="Edit Product" name="editProduct">
-            </div>
+            <div></div>
         </form>
         
         <!-- <form action="../include/product.management.inc.php" method="post" id="deleteForm">

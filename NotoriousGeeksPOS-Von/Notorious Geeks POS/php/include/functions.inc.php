@@ -104,7 +104,7 @@
         try{
             $sql = "UPDATE products SET`product_id`=?, `admin_username`=?, `product_name`=?, `product_quantity`=?, `product_price`=?, `product_category`=?, `image_url`=? WHERE `product_name`=?";
             $stmt = mysqli_prepare($conn, $sql);
-            mysqli_stmt_bind_param($stmt, "ssssssss", $id, $_SESSION["user"], $name, $quantity, $price, $category, $oldname, $img);
+            mysqli_stmt_bind_param($stmt, "ssssssss", $id, $_SESSION["user"], $name, $quantity, $price, $category, $img, $oldname);
             mysqli_stmt_execute($stmt);
             // mysqli_close($conn);
             return true;
@@ -130,7 +130,7 @@
     }
     function topSalesDisplay($conn){
         try{
-            $sql_select = "SELECT product_name FROM report ORDER BY `total_quantity_sold` DESC";
+            $sql_select = "SELECT product_name FROM report WHERE total_quantity_sold > 0 ORDER BY `total_quantity_sold` DESC";
             $res = mysqli_query($conn, $sql_select);
             while($ro = mysqli_fetch_assoc($res)){
                 $name = $ro["product_name"];
@@ -279,4 +279,7 @@
             return $ex;
         }
     }
-?>
+    function getProductDataByCategory(){
+
+    }
+    ?>

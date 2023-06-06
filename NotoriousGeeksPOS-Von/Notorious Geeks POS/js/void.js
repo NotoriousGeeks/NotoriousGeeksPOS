@@ -8,8 +8,8 @@ function voidAnItem(){
     if(username == "" && password == ""){
         alert("No input");
     }else if(!voidItem(sendReference, username, password)){
-        alert("Access Denied!");
-        window.location.href = "pos.php";
+        alert("Void Successful!");
+        window.location.href = "pos.php?success=voidsuccess";
     }else{
         alert("Access Granted");
     }

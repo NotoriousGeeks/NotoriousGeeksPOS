@@ -78,11 +78,70 @@ function voidItem(reference_id, username, password){
     $.post('../include/server.php', {accountValidation:defaultValue, user:username, pass:password}, (e)=>{
         if(e){
             $.post('../include/server.php', {void:defaultValue, referenceid:reference_id}, (j)=>{
-                alert(e);
+                
             });
         }else{
             return e;
         }
     });
     
+}
+function getDataBasedOnCategoryButton(e){
+    let data;
+    let main = document.querySelector(".container_pos");
+    if(main.children.length > 0){
+        let lastElement = main.lastElementChild;
+        while(main.children.length > 0){
+            main.removeChild(lastElement);
+            lastElement = main.lastElementChild;
+        }
+    }
+    
+    if(e.value == "All"){
+        $.post('../include/server.php', {getCategory:"defaultValue"}, (j)=>{
+            data = JSON.parse(j);
+            console.log(data);
+    
+            data.forEach(el => {
+                
+                    let processed =  el.category.replace(" ", '').toLowerCase(); 
+                    main.innerHTML +=   `<div class='wrapper' data-id='${el.id}' onclick='display(this)'>`+
+                    `<div class='background-div-per-item ${processed}-item'></div>`+
+                    `<div class='wrapper-img-container'><img class='wrapper-img' src='../../img/uploaded/${el.image}'></div>`+
+                    `<div>`+
+                    `<div class='pos_top_menu'>`+
+                    `<h4>${el.name}</h4>`+
+                    `<h4>${el.category}</h4>`+
+                    `</div><div class='pos_middle_menu'>`+
+                    `<h4>Price: ${el.price}</h4>`+
+                    `</div><div class='pos_bottom_menu'>`+
+                    `<h4>Quantity: </h4><h4 id='pos_product_quantity${el.id}'>${el.quantity}</h4>`+
+                    `</div></div></div>`;
+            
+            });
+        });
+    }else{
+        $.post('../include/server.php', {getCategory:"defaultValue"}, (j)=>{
+            data = JSON.parse(j);
+            console.log(data);
+       
+            data.forEach(el => {
+                if(el.category == e.value){
+                    let processed =  el.category.replace(" ", '').toLowerCase(); 
+                    main.innerHTML +=   `<div class='wrapper' data-id='${el.id}' onclick='display(this)'>`+
+                    `<div class='background-div-per-item ${processed}-item'></div>`+
+                    `<div class='wrapper-img-container'><img class='wrapper-img' src='../../img/uploaded/${el.image}'></div>`+
+                    `<div>`+
+                    `<div class='pos_top_menu'>`+
+                    `<h4>${el.name}</h4>`+
+                    `<h4>${el.category}</h4>`+
+                    `</div><div class='pos_middle_menu'>`+
+                    `<h4>Price: ${el.price}</h4>`+
+                    `</div><div class='pos_bottom_menu'>`+
+                    `<h4>Quantity: </h4><h4 id='pos_product_quantity${el.id}'>${el.quantity}</h4>`+
+                    `</div></div></div>`;
+                }
+            });
+        });
+    }
 }
