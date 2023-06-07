@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="../../css/main/void.css<?php echo "?".time()?>">
     <script src="../../js/server.js<?php echo "?".time()?>"></script>
     <script src="../../js/void.js<?php echo "?".time()?>"></script>
+    <script src="../../js/utils/error.js<?php echo "?".time()?>"></script>
 </head>
 <body>
     <div class="container">

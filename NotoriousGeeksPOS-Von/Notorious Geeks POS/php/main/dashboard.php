@@ -16,6 +16,7 @@
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
     <link rel="stylesheet" href="../../css/main/dashboard.css<?php echo "?".time()?>">
+    <script src="../../js/utils/error.js<?php echo "?".time()?>"></script>
     
     <script src="../../js/server.js<?php echo "?".time()?>"></script>
 </head>

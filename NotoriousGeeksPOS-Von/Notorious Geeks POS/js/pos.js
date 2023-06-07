@@ -100,7 +100,4 @@ function generateRandomString(strLength = 15) {
     return randomString;
 }
 
-runOnce();
-// let callMe = setTimeout(() => {
-//     printReceipt();
-// }, 2000);
+runOnce()

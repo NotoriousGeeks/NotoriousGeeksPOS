@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="../../css/main/pos.css<?php echo "?".time()?>">
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
     <script src="../../js/server.js<?php echo "?".time()?>"></script>
+    <script src="../../js/utils/error.js<?php echo "?".time()?>"></script>
 </head>
 <body>
     <nav class="top-navbar">

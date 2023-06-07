@@ -279,7 +279,15 @@
             return $ex;
         }
     }
-    function getProductDataByCategory(){
-
+    function showSalesData($conn){
+        $sql = "SELECT * FROM sales";
+        $result = mysqli_query($conn, $sql);
+        echo "<table class='main-table'>";
+        echo "<tr class='head'><td>ID</td><td>Reference ID</td><td>Personel</td><td>Name</td><td>Sales</td><td>Quantity</td><td>Price</td><td>Purchase Date</td><td>Purchase Time</td><td>Void</td></tr>";
+        while($row = mysqli_fetch_assoc($result)){
+            echo "<tr><td>".$row['product_id']."</td><td>".$row['reference_id']."</td><td>".$row['admin_username']."</td><td>".$row['product_name']."</td><td>".$row['product_sales']."</td><td>".$row['product_quantity']."</td><td>".$row['product_price']."</td><td>".$row['purchase_date']."</td><td>".$row['purchase_time']."</td><td>".$row['void']."</td></tr>";
+        }
+        echo "</table>";
+        // mysqli_close($conn);
     }
     ?>

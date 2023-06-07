@@ -14,7 +14,7 @@ class Alert{
     function bodyOfAlert(){
         $color = $this->col;
         $message = $this->errMes;            
-        echo "<div class='$color' onclick='this.remove()'>$message.(Click to remove)</div>";
+        echo "<div class='$color' onload='this.remove()' onclick='this.remove()'>$message.</div>";
     }
 }
 function buildAlert($errMes,$color){

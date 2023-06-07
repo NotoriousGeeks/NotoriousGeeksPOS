@@ -7,6 +7,7 @@
     <title>Document</title>
     <link rel="stylesheet" href="../../css/main/employee.management.css<?php echo "?".time()?>">
     <link rel="stylesheet" href="../../css/utils/error.css<?php echo "?".time()?>">
+    <script src="../../js/utils/error.js<?php echo "?".time()?>"></script>
     <script src="../../js/employee.management.js<?php echo "?".time()?>"></script>
 </head>
 <body>
