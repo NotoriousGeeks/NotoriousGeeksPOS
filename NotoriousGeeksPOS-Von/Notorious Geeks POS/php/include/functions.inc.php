@@ -19,16 +19,32 @@
             $admin_type = $content["admin_type"];
             if($pass == $password && $admin_type == "super"){
                 $_SESSION['admin_type'] = "super";
+                date_default_timezone_set("Asia/Manila");
+                $timeToday = date("H:i:s");
+                $_SESSION["timein"] = $timeToday;
                 return true;
             }
             if($pass == $password || password_verify($password, $pass) && $admin_type == "regular"){
                 $_SESSION['admin_type'] = "regular";
+                date_default_timezone_set("Asia/Manila");
+                $timeToday = date("H:i:s");
+                $_SESSION["timein"] = $timeToday;
                 return true;
             }
         }
         // mysqli_close($conn);
     }
+    function userLogs($conn, $name){
+        date_default_timezone_set("Asia/Manila");
+        $timeToday = date("H:i:s");
+        $dateToday = date("Y-m-d");
 
+        $sql = "INSERT INTO logs (`admin_username`, `time_in`, `time_out`, `date`, `time`) VALUES (?,?,?,?,?)";
+        $stmt = mysqli_prepare($conn, $sql);
+        mysqli_stmt_bind_param($stmt,"sssss",$name, $_SESSION['timein'],$timeToday,$dateToday,$timeToday);
+        mysqli_stmt_execute($stmt);
+        
+    }
     # PRODUCT MANAGEMENT
     function getProductData($conn){
         $sql = "SELECT * FROM products ORDER BY product_quantity ASC";
@@ -286,6 +302,17 @@
         echo "<tr class='head'><td>ID</td><td>Reference ID</td><td>Personel</td><td>Name</td><td>Sales</td><td>Quantity</td><td>Price</td><td>Purchase Date</td><td>Purchase Time</td><td>Void</td></tr>";
         while($row = mysqli_fetch_assoc($result)){
             echo "<tr><td>".$row['product_id']."</td><td>".$row['reference_id']."</td><td>".$row['admin_username']."</td><td>".$row['product_name']."</td><td>".$row['product_sales']."</td><td>".$row['product_quantity']."</td><td>".$row['product_price']."</td><td>".$row['purchase_date']."</td><td>".$row['purchase_time']."</td><td>".$row['void']."</td></tr>";
+        }
+        echo "</table>";
+        // mysqli_close($conn);
+    }
+    function showLogsData($conn){
+        $sql = "SELECT * FROM logs";
+        $result = mysqli_query($conn, $sql);
+        echo "<table class='main-table'>";
+        echo "<tr class='head'><td>Personel</td><td>Time In</td><td>Time Out</td><td>Date</td><td>Time</td></tr>";
+        while($row = mysqli_fetch_assoc($result)){
+            echo "<tr><td>".$row['admin_username']."</td><td>".$row['time_in']."</td><td>".$row['time_out']."</td><td>".$row['date']."</td><td>".$row['time']."</td></tr>";
         }
         echo "</table>";
         // mysqli_close($conn);

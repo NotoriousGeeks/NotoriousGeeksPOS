@@ -37,6 +37,7 @@
                 </div>
                 <br>
                 <input type="submit" name="submit" value="Log in" class="login-submit">
+                <input type="button" onclick="window.location.href = 'homepage.php'" value="Back" class="login-submit">
             </form>
         </div>
     </div>

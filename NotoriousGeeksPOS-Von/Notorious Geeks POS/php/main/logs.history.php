@@ -13,9 +13,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="../../img/homepage/logo.jpg">
     <title>Kopi Cold Brew</title>
-    <link rel="stylesheet" href="../../css/main/logs.history.css">
+    <link rel="stylesheet" href="../../css/main/logs.history.css<?php echo "?".time()?>">
     <link rel="stylesheet" href="../../css/utils/navigation.css">
     <script src="../../js/server.js<?php echo "?".time()?>"></script>
+    <script src="../../js/utils/error.js<?php echo "?".time()?>"></script>
 </head>
 <body>
     <nav class="top-navbar">
@@ -28,10 +29,17 @@
     </nav>
     <?php require "../utils/navigation.php"?>
     <main class="main-content">
+        
         <h2>Logs and History</h2>
-        <table>
-            <?php showSalesData($conn)?>
-        </table>
+        
+        
+        <?php 
+            echo "<h3 class='table-type'>Products</h3>";
+            showSalesData($conn);
+            echo "<h3 class='table-type'>User</h3>";
+            showLogsData($conn);
+        ?>
+        
     </main>
 </body>
 </html>

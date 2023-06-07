@@ -10,3 +10,7 @@
 .main-table .head td{
     border: 1px solid orange;
 }
+.table-type{
+    margin: 10px;
+    font-size: 22px;
+}
