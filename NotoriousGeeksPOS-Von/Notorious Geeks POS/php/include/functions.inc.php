@@ -178,8 +178,26 @@
             echo $ex;
         }
     }
+    // function dailySalesFromAllProducts($conn){
+    //     try{
+    //         date_default_timezone_set("Asia/Manila");
+    //         $dateToday = date("Y-m-d");
+    //         $sql = "SELECT total_sales FROM report WHERE sales_date = $dateToday";
+    //         $result = mysqli_query($conn, $sql);
+    //         $resArray= 0;
+    //         while($row = mysqli_fetch_assoc($result)){
+                
+    //             $resArray += $row["total_sales"];
+                
+    //         }
+    //         echo number_format($resArray, 2, '.', ',');
+    //     }catch(Exception $ex){
+    //         echo $ex;
+    //     }
+    // }
     function totalSalesFromAllProducts($conn){
         try{
+            date_default_timezone_set("Asia/Manila");
             $sql = "SELECT total_sales FROM report";
             $result = mysqli_query($conn, $sql);
             $resArray= 0;
@@ -232,35 +250,6 @@
         }
         return $res;
     }
-
-    function voidItems($conn, $referenceid){
-        try{
-            $sql = "SELECT * FROM sales WHERE reference_id = ?";
-            $stmt = mysqli_prepare($conn, $sql);
-            mysqli_stmt_bind_param($stmt, "s", $referenceid);
-            mysqli_stmt_execute($stmt);
-            $result = mysqli_stmt_get_result($stmt);
-
-            while($row = mysqli_fetch_assoc($result)){
-                $sequel = "UPDATE report SET total_sales = total_sales - ?, total_quantity_sold = ? WHERE product_id = ?";
-                $stmt = mysqli_prepare($conn, $sequel);
-                mysqli_stmt_bind_param($stmt, "sss",$row["product_sales"], $row["product_quantity"], $row["product_id"]);
-                mysqli_stmt_execute($stmt);
-
-                $sequel = "UPDATE products SET product_quantity = product_quantity + ? WHERE product_id = ?";
-                $stmt = mysqli_prepare($conn, $sequel);
-                mysqli_stmt_bind_param($stmt, "ss",$row["product_quantity"], $row["product_id"]);
-                mysqli_stmt_execute($stmt);
-            }
-            $sql = "UPDATE sales SET void = 1 WHERE reference_id = ?";
-            $stmt = mysqli_prepare($conn, $sql);
-            mysqli_stmt_bind_param($stmt, "s", $referenceid);
-            mysqli_stmt_execute($stmt);
-        }catch(Exception $ex){
-            echo $ex;
-        }
-    }
-
     function createAccount($conn, $username, $password){
         try{
             $sql = "SELECT * FROM admin WHERE admin_type = 'regular'";

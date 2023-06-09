@@ -47,17 +47,24 @@
                 <div class="revenue-container">
                     <div class="spacer"></div><!-- MIGHT REPLACE WITH IMAGE LATER -->
                     <div class="revenue-text">
-                        <p class="revenue">Revenue</p>
+                        <p class="revenue">Daily Revenue</p>
                         <p class="amount">Php <?php totalSalesFromAllProducts($conn)?></p>
                     </div>
                 </div>
                 <div class="item-sold-container">
                     <div class="spacer"></div><!-- MIGHT REPLACE WITH IMAGE LATER -->
                     <div class="revenue-text">
-                        <p class="item-sold">Item Sold</p>
+                        <p class="item-sold">Daily Item Sold</p>
                         <p class="amount"><?php totalQuantitySold($conn)?></p>
                     </div>
                 </div>
+                <!-- <div class="total-revenue-container">
+                    <div class="spacer"></div>MIGHT REPLACE WITH IMAGE LATER
+                    <div class="revenue-text">
+                        <p class="revenue">Total Revenue</p>
+                        <p class="amount"><?php //totalSalesFromAllProducts($conn)?></p>
+                    </div>
+                </div> -->
             </div>
         </div>
         <div class="main-reports-container">

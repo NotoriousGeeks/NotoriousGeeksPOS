@@ -75,16 +75,25 @@ function getDataWithDate(needDate){
 
 function voidItem(reference_id, username, password){
     let defaultValue = "account";
-    $.post('../include/server.php', {accountValidation:defaultValue, user:username, pass:password}, (e)=>{
-        if(e){
-            $.post('../include/server.php', {void:defaultValue, referenceid:reference_id}, (j)=>{
+        if(reference_id != null){
+        $.post('../include/server.php', {accountValidation:defaultValue, user:username, pass:password}, (e)=>{
+            if(e){
+                $.post('../include/server.php', {void:defaultValue, referenceid:reference_id}, (j)=>{
+                    if(j){
+                        window.location.href = "void.php?success=voidsuccess";
+                    }else{
+                        window.location.href = "void.php?success=voidunsuccessful";
+                    }
+                });
                 
-            });
-        }else{
-            return e;
-        }
-    });
-    
+            }else{
+                window.location.href = "void.php?error=wronginput";
+                return e;
+            }
+        });
+    }else{
+        window.location.href = "void.php?error=noinputchoice";
+    }
 }
 function getDataBasedOnCategoryButton(e){
     let data;

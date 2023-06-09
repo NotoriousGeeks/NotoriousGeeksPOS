@@ -52,7 +52,13 @@ if(is_array($_GET)){
                     break;
                 case 'accountalreadyexist':
                     $mess = "Account already exist";
-                    break;   
+                    break; 
+                case 'voidunsuccessful':
+                    $mess = "Void unsuccessful";
+                    break;  
+                case 'noinputchoice':
+                    $mess = 'Please select an item';
+                    break;
             }
             buildAlert($mess, "yellow");
         }elseif ($key == "session") {

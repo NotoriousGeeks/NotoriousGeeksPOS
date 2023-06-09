@@ -114,13 +114,15 @@ if(isset($_POST['isSuperAdmin'])){
 }
 if(isset($_POST['accountValidation'])){
     try{
-    $sql = "SELECT * FROM admin";
+    $sql = "SELECT * FROM admin WHERE admin_type = 'super'";
     $result = mysqli_query($conn, $sql);
     while($row = mysqli_fetch_assoc($result)){
-        if($row["admin_username"] == $_POST['username'] && $row["password"] == $_POST['password'] && $row["admin_type"] == "super"){
+        if($row["admin_username"] == $_POST['user'] && $row["password"] == $_POST['pass'] && $row["admin_type"] == "super"){
             echo true;
+            return;
         }
     }
+    echo false;
     }catch(Exception $ex){
         echo false;
     }

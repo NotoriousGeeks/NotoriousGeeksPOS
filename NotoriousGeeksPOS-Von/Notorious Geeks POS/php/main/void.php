@@ -17,12 +17,14 @@
     <link rel="icon" type="image/x-icon" href="../../img/homepage/logo.jpg">
     <title>Kopi Cold Brew</title>
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <link rel="stylesheet" href="../../css/utils/error.css<?php echo "?".time()?>">
     <link rel="stylesheet" href="../../css/main/void.css<?php echo "?".time()?>">
     <script src="../../js/server.js<?php echo "?".time()?>"></script>
     <script src="../../js/void.js<?php echo "?".time()?>"></script>
     <script src="../../js/utils/error.js<?php echo "?".time()?>"></script>
 </head>
 <body>
+    <div class="error"><?php include "../utils/error.php"?></div>
     <div class="container">
         <div class="main">
         <button onclick="window.location.href = 'dashboard.php'" class="back-button">Back</button>
@@ -37,7 +39,7 @@
                         foreach($k as $key => $value){
                             if($key == "reference-id"){
                                 
-                                echo "<div><td><label><input type='radio' name='reference-id' value='$value'>$value</label></td></div>";
+                                echo "<div><td><label><input type='radio' name='reference-id' onclick='editRadioValue(this)' value='$value'>$value</label></td></div>";
                             }else{
                                 
                                 echo "<td>";
