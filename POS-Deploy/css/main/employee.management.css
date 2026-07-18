@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: #0c0d12;
+    background-image: radial-gradient(circle at 10% 20%, rgba(212, 163, 115, 0.04) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(198, 139, 89, 0.04) 0%, transparent 40%);
+    min-height: 100vh;
+}
+
+main {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+form {
+    background-color: #14151d;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    font-size: 15px;
+    color: #f8f9fa;
+    width: 420px;
+    height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #f8f9fa;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+form label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #9fa2b2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    align-self: flex-start;
+    margin-left: 20px;
+}
+
+form input[type="text"], form input[type="password"] {
+    width: 320px;
+    height: 42px;   
+    margin: 6px 0 18px 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f8f9fa;
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+form input[type="text"]:focus, form input[type="password"]:focus {
+    border-color: #d4a373;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.buttons input[type="submit"] {
+    background: linear-gradient(135deg, #d4a373 0%, #b88655 100%);
+    color: #0c0d12;
+    border: none;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(212, 163, 115, 0.15);
+    transition: all 0.3s;
+}
+
+.buttons input[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(212, 163, 115, 0.25);
+}
+
+.buttons input[type="button"] {
+    background-color: transparent;
+    color: #d4a373;
+    border: 1px solid rgba(212, 163, 115, 0.2);
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.buttons input[type="button"]:hover {
+    background-color: rgba(212, 163, 115, 0.05);
+    border-color: #d4a373;
+}
+
+.back-button {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+}
+
+.back-button button {
+    background-color: transparent;
+    color: #9fa2b2;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.back-button button:hover {
+    border-color: #f8f9fa;
+    color: #f8f9fa;
+}
+
+#forgot-password {
+    display: none;
+}

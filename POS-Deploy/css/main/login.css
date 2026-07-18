@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: #0c0d12;
+    background-image: radial-gradient(circle at 10% 20%, rgba(212, 163, 115, 0.04) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(198, 139, 89, 0.04) 0%, transparent 40%);
+    min-height: 100vh;
+}
+
+.login-form-outer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-form-container {
+    width: 800px;
+    height: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    background-color: #14151d;
+    z-index: 1;
+}
+
+.login-form {
+    background-color: #14151d;
+    height: 100%;
+    width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    padding: 40px;
+}
+
+.login-form-image {
+    height: 100%;
+    width: 400px;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    background: linear-gradient(rgba(14, 15, 19, 0.75), rgba(14, 15, 19, 0.4)), 
+                center/cover no-repeat url("../../img/login/kopi_card_background.jpg");
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    padding: 30px;
+    border-right: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.login-form-text {
+    color: #f8f9fa;
+    width: 250px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-left: 3px solid #d4a373;
+    padding-left: 15px;
+    user-select: none;
+}
+
+.login-form-right-container {
+    height: auto;
+    width: 200px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.login-form-right-text {
+    color: #f8f9fa;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.login-form > div {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 220px;
+    height: 35px;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.login-username-input, .login-password-input {
+    width: 100%;
+    height: 100%;
+    font-size: 16px;
+    color: #f8f9fa;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    outline: none;
+    background-color: transparent;
+    transition: border-color 0.3s;
+}
+
+.login-username-tag, .login-password-tag {
+    color: #9fa2b2;
+    font-size: 15px;
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    transform: translate3d(-73px, 0, 0);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: text;
+    pointer-events: none;
+    user-select: none;
+}
+
+.login-username-input:focus ~ .login-username-tag,
+.login-password-input:focus ~ .login-password-tag {
+    color: #d4a373;
+}
+
+.login-username-input:focus, .login-password-input:focus {
+    border-bottom-color: #d4a373;
+}
+
+.login-submit {
+    width: 220px;
+    height: 44px;
+    background: linear-gradient(135deg, #d4a373 0%, #b88655 100%);
+    color: #0c0d12;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(212, 163, 115, 0.2);
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.login-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 163, 115, 0.3);
+    background: linear-gradient(135deg, #c68b59 0%, #a3704c 100%);
+}
+
+.error {
+    width: 100%;
+    max-width: 400px;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    height: auto;
+}
