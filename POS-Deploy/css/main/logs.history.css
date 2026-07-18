@@ -1,0 +1,59 @@
+.main-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--default-border-radius);
+    overflow: hidden;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.main-table tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    transition: background-color 0.2s;
+}
+
+.main-table tr:hover:not(.head) {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.main-table td {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: var(--text-main);
+    text-align: left;
+}
+
+.main-table .head {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.main-table .head td {
+    font-weight: 700;
+    color: var(--primary-gold);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-active {
+    background-color: rgba(40, 167, 69, 0.12);
+    color: #28a745;
+}
+
+.badge-voided {
+    background-color: rgba(239, 35, 60, 0.12);
+    color: #ef233c;
+}
